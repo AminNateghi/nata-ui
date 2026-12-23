@@ -11,3 +11,5 @@ export type { Palette, Theme } from "./theme";
 export { Input, InputProps } from "./components/input";
 export { Page, PageProps } from "./components/page";
 export { Text, TextProps } from "./components/text";
+export { Card, CardProps } from "./components/card";
+export { Button, ButtonProps } from "./components/button";
