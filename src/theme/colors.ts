@@ -18,8 +18,9 @@ export type Palette = {
 };
 
 export type Size = {
+  height: number;
   fontSize: number;
-  borderSize: number;
+  borderWidth: number;
   borderRadius: number;
   marginVertical: number;
   marginHorizontal: number;
@@ -28,8 +29,9 @@ export type Size = {
 };
 
 export const defaultSize: Size = {
+  height: 48,
   fontSize: 14,
-  borderSize: 2,
+  borderWidth: 2,
   borderRadius: 8,
   marginVertical: 12,
   marginHorizontal: 12,
@@ -67,7 +69,7 @@ export const themeBlue: Theme = {
     textSecondary: "#D1D5DB",
     muted: "#374151",
     mark: "#ffe58fcc",
-    border: "#4B5563",
+    border: "#5f6873",
     error: "#F87171",
     success: "#4ADE80",
     warning: "#FBBF24",

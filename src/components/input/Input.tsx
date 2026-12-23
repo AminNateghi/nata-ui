@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, TextInput, StyleSheet } from "react-native";
+import { View, TextInput, StyleSheet, Platform } from "react-native";
 import type { InputProps } from "./Input.types";
 import { useNata } from "./../../providers/theme-provider";
 import { Text } from "../text";
@@ -7,16 +7,18 @@ import { Text } from "../text";
 export function Input({
   label,
   error,
-  helperText,
+  helper,
   containerStyle,
   inputStyle,
   fullWidth = true,
   editable = true,
+  startElement,
+  endElement,
   onFocus,
   onBlur,
   ...props
 }: InputProps) {
-  const { palette, direction } = useNata();
+  const { palette, size, direction } = useNata();
   const [focused, setFocused] = useState(false);
 
   const hasError = Boolean(error);
@@ -39,63 +41,98 @@ export function Input({
         </Text>
       )}
 
-      <TextInput
-        {...props}
-        editable={editable}
-        accessibilityLabel={props.accessibilityLabel ?? label}
-        accessibilityState={{
-          disabled: !editable,
-        }}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-        placeholderTextColor={palette.textSecondary}
-        underlineColorAndroid="transparent"
+      <View
         style={[
-          styles.input,
           {
-            backgroundColor: palette.surface,
-            borderColor: palette.border,
-            color: palette.text,
-            writingDirection,
-            textAlign,
+            flexDirection: "row",
+            alignItems: "center",
+            borderWidth: size.borderWidth,
+            borderColor: editable ? palette.border : palette.border + 20,
+            borderRadius: size.borderRadius,
+            backgroundColor: editable ? palette.surface : palette.muted,
+            minHeight: size.height,
           },
           focused && { borderColor: palette.primary },
           hasError && { borderColor: palette.error },
-          !editable && {
-            backgroundColor: palette.muted,
-            color: palette.textSecondary,
-            opacity: 0.7,
-          },
-          inputStyle,
         ]}
-      />
+      >
+        {startElement && (
+          <View style={{ paddingHorizontal: size.paddingHorizontal }}>
+            {startElement}
+          </View>
+        )}
+        <TextInput
+          {...props}
+          editable={editable}
+          accessibilityLabel={props.accessibilityLabel ?? label}
+          accessibilityState={{
+            disabled: !editable,
+          }}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
+          placeholderTextColor={palette.textSecondary}
+          underlineColorAndroid="transparent"
+          style={[
+            {
+              flex: 1,
+              fontSize: size.fontSize,
+              backgroundColor: "transparent",
+              borderColor: palette.border,
+              color: palette.text,
+              paddingHorizontal: size.paddingHorizontal,
+              writingDirection,
+              textAlign,
+            },
+            !editable && {
+              color: palette.textSecondary,
+            },
+            inputStyle,
+          ]}
+        />
+        {endElement && (
+          <View style={{ paddingHorizontal: size.paddingHorizontal }}>
+            {endElement}
+          </View>
+        )}
+      </View>
 
-      {hasError ? (
+      {hasError && (
         <Text
           style={[
-            styles.errorText,
-            { color: palette.error, writingDirection, textAlign },
+            {
+              fontSize: size.fontSize - 2,
+              lineHeight: size.fontSize - 2,
+              color: palette.error,
+              writingDirection,
+              textAlign,
+            },
           ]}
           accessibilityRole="alert"
         >
           {error}
         </Text>
-      ) : helperText ? (
+      )}
+      {helper && (
         <Text
           style={[
-            styles.helperText,
-            { color: palette.textSecondary, writingDirection, textAlign },
+            {
+              fontSize: size.fontSize - 2,
+              lineHeight: size.fontSize - 2,
+              color: palette.textSecondary,
+              writingDirection,
+              textAlign,
+            },
           ]}
         >
-          {helperText}
+          {helper}
         </Text>
-      ) : null}
+      )}
     </View>
   );
 }
@@ -116,23 +153,6 @@ const styles = StyleSheet.create({
   },
 
   input: {
-    minHeight: 48,
-    borderWidth: 2,
-    borderColor: "#D1D5DB",
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 16,
-    color: "#111827",
-  },
-
-  helperText: {
-    fontSize: 12,
-    color: "#6B7280",
-  },
-
-  errorText: {
-    fontSize: 12,
-    color: "#DC2626",
+    flex: 1,
   },
 });

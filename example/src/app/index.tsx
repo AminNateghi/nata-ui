@@ -1,8 +1,8 @@
-import { Platform, StyleSheet } from "react-native";
+import { Platform } from "react-native";
 import { WebBadge } from "@/components/web-badge";
-import { BottomTabInset, MaxContentWidth, Spacing } from "@/constants/theme";
 import { Input, Page, Text } from "nata-ui";
 import { useState } from "react";
+import { SettingsIcon } from "lucide-react-native";
 
 export default function HomeScreen() {
   const [value, setValue] = useState("");
@@ -28,7 +28,7 @@ export default function HomeScreen() {
         autoCapitalize="none"
         autoCorrect={false}
         error={"Please enter a valid email address"}
-        helperText="We will never share your email."
+        helper="We will never share your email."
       />
 
       <Input
@@ -36,6 +36,17 @@ export default function HomeScreen() {
         placeholder="Enter your password"
         secureTextEntry
         containerStyle={{ marginTop: 20 }}
+      />
+      <Input
+        label="With Icon"
+        placeholder="start element"
+        startElement={<SettingsIcon />}
+      />
+      <Input placeholder="end element" endElement={<SettingsIcon />} />
+      <Input
+        placeholder="both element"
+        startElement={<SettingsIcon />}
+        endElement={<SettingsIcon />}
       />
 
       <Text>Nata UI (default)</Text>
@@ -57,19 +68,3 @@ export default function HomeScreen() {
     </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: "center",
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-});
