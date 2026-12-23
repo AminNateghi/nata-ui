@@ -20,6 +20,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "start": "pnpm build && cd example && pnpm start",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm typecheck && pnpm build",
     "lint": "pnpm biome check --write"
