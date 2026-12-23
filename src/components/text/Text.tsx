@@ -52,10 +52,14 @@ export function Text({
           lineHeight: 23,
           writingDirection: direction,
           backgroundColor: mark ? palette.mark : undefined,
-          textDecorationLine: underline ? "underline" : undefined,
+          textDecorationLine: underline
+            ? "underline"
+            : strikethrough
+              ? "line-through"
+              : undefined,
+          textDecorationColor: getTextColor(),
           fontWeight: strong ? "bold" : undefined,
           fontStyle: italic ? "italic" : "normal",
-          textDecorationStyle: strikethrough ? "dashed" : undefined,
         },
         style,
       ]}
