@@ -1,6 +1,6 @@
 import { Page, Text } from "nata-ui";
 
-export default function HomeScreen() {
+export default function TextScreen() {
   return (
     <Page>
       <Text>Nata UI (default)</Text>

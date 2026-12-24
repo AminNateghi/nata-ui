@@ -2,7 +2,7 @@ import { Input, Page } from "nata-ui";
 import { useState } from "react";
 import { SettingsIcon } from "lucide-react-native";
 
-export default function HomeScreen() {
+export default function InputScreen() {
   const [value, setValue] = useState("");
   const [email, setEmail] = useState("");
 

@@ -6,8 +6,12 @@ export default function HomeScreen() {
     <Page>
       <Button title="Input" onPress={() => router.push("/input-screen")} />
       <Button title="Card" onPress={() => router.push("/card-screen")} />
-      <Button title="Button" onPress={() => router.push("/button-screen")} />
       <Button title="Text" onPress={() => router.push("/text-screen")} />
+      <Button title="Button" onPress={() => router.push("/button-screen")} />
+      <Button
+        title="FloatButton"
+        onPress={() => router.push("/floatbutton-screen")}
+      />
     </Page>
   );
 }

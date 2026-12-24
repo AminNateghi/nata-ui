@@ -80,6 +80,17 @@ export default function RootLayout() {
               href: null,
             }}
           />
+
+          <Tabs.Screen
+            name="floatbutton-screen"
+            options={{
+              title: "FloatButton",
+              tabBarIcon: ({ color, size }) => (
+                <PackageIcon size={size} color={color} />
+              ),
+              href: null,
+            }}
+          />
         </Tabs>
       </ThemeProvider>
     </NataProvider>

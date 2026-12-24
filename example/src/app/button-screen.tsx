@@ -1,6 +1,6 @@
 import { Button, Page } from "nata-ui";
 
-export default function HomeScreen() {
+export default function ButtonScreen() {
   return (
     <Page>
       <Button title="Disabled" disabled onPress={() => {}} />
