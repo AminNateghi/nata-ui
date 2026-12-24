@@ -8,11 +8,11 @@ export default function CardScreen() {
         <Text>Line 2</Text>
         <Text>Line 3</Text>
       </Card>
-      <Card title="Card" titleSize="small">
-        <Text>Card With Small Title</Text>
+      <Card title="Card small title" titleSize="small">
+        <Text>Card Content</Text>
       </Card>
-      <Card title="Card" titleSize="large">
-        <Text>Card With Large Title</Text>
+      <Card title="Card large title" titleSize="large">
+        <Text>Card Content</Text>
       </Card>
     </Page>
   );
