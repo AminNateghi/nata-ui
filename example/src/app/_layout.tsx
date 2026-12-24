@@ -60,6 +60,17 @@ export default function RootLayout() {
           />
 
           <Tabs.Screen
+            name="input-number-screen"
+            options={{
+              title: "Input Number",
+              tabBarIcon: ({ color, size }) => (
+                <PackageIcon size={size} color={color} />
+              ),
+              href: null,
+            }}
+          />
+
+          <Tabs.Screen
             name="button-screen"
             options={{
               title: "Button",

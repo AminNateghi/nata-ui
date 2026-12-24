@@ -14,3 +14,4 @@ export { Text, TextProps } from "./components/text";
 export { Card, CardProps } from "./components/card";
 export { Button, ButtonProps } from "./components/button";
 export { FloatButton, FloatButtonProps } from "./components/float-button";
+export { InputNumber, InputNumberProps } from "./components/input-number";
