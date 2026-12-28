@@ -8,10 +8,10 @@ export type {
 } from "./providers/theme-provider";
 export type { Palette, Theme } from "./theme";
 
-export { Input, InputProps } from "./components/input";
-export { Page, PageProps } from "./components/page";
-export { Text, TextProps } from "./components/text";
-export { Card, CardProps } from "./components/card";
-export { Button, ButtonProps } from "./components/button";
-export { FloatButton, FloatButtonProps } from "./components/float-button";
-export { InputNumber, InputNumberProps } from "./components/input-number";
+export { Input, type InputProps } from "./components/input";
+export { Page, type PageProps } from "./components/page";
+export { Text, type TextProps } from "./components/text";
+export { Card, type CardProps } from "./components/card";
+export { Button, type ButtonProps } from "./components/button";
+export { FloatButton, type FloatButtonProps } from "./components/float-button";
+export { InputNumber, type InputNumberProps } from "./components/input-number";

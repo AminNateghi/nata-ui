@@ -1,2 +1,2 @@
 export { FloatButton } from "./FloatButton";
-export { FloatButtonProps } from "./FloatButton.types";
+export type { FloatButtonProps } from "./FloatButton.types";

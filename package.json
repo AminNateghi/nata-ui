@@ -10,7 +10,7 @@
     "UI"
   ],
   "author": "Amin Nateghi",
-  "type": "commonjs",
+  "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -34,7 +34,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsdown",
     "start": "pnpm build && cd example && pnpm start",
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "pnpm typecheck && pnpm build",
@@ -45,7 +45,7 @@
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
     "react-dom": "19.3.1",
-    "tsup": "^9.0.0",
+    "tsdown": "0.23.13",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {

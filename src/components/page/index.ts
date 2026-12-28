@@ -1,2 +1,2 @@
 export { Page } from "./Page";
-export { PageProps } from "./Page.types";
+export type { PageProps } from "./Page.types";
